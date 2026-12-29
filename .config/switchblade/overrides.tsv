@@ -1,0 +1,23 @@
+# switchblade-overrides v2
+A	c	app:/System/Applications/Calendar.app
+A	dd	cmd:dictionary
+A	sony	script:connect-sony.sh
+A	pro	script:connect-pro.sh
+A	jbl	script:connect-jbl.sh
+A	ha	cmd:hide_other_apps
+H	app:/Applications/Amp.app	14	0	⌃⌥⇧A
+H	app:/Applications/Ardia.app	14	11	⌃⌥⇧B
+H	app:/Applications/ChatGPT.app	14	8	⌃⌥⇧C
+H	app:/Applications/Heron.app	14	4	⌃⌥⇧H
+H	app:/Applications/Notion.app	14	45	⌃⌥⇧N
+H	app:/Applications/Obsidian.app	14	31	⌃⌥⇧O
+H	app:/Applications/Rex.app	14	13	⌃⌥⇧W
+H	app:/Applications/Slack.app	14	1	⌃⌥⇧S
+H	app:/Applications/T3 Code (Beta).app	14	17	⌃⌥⇧T
+H	app:/System/Applications/Messages.app	14	46	⌃⌥⇧M
+H	app:/System/Applications/Preview.app	14	35	⌃⌥⇧P
+H	app:/System/Library/CoreServices/Finder.app	14	3	⌃⌥⇧F
+H	app:/Users/yc/Applications/Executor Apps/Exa Dashboard.app	14	2	⌃⌥⇧D
+H	cmd:clipboard	14	9	⌃⌥⇧V
+H	cmd:emoji	9	49	⌃⌘Space
+K	cmd+space

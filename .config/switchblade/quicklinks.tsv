@@ -1,0 +1,7 @@
+# Switchblade quicklinks
+m	Google Maps	https://www.google.com/maps/search/{query}
+p	Perplexity	https://www.perplexity.ai/search?q={query}
+yt	YouTube	https://www.youtube.com/results?search_query={query}
+li	LinkedIn	https://www.linkedin.com/search/results/all/?keywords={query}
+g	Google	https://google.com/search?q={query}
+d	DuckDuckGo	https://duckduckgo.com/?q={query}
