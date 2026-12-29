@@ -9,8 +9,8 @@ enum Search: String {
         let allowed = CharacterSet(
             charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
         let query = prompt.addingPercentEncoding(withAllowedCharacters: allowed)!
-        let host = self == .chatgpt ? "chatgpt.com" : "duckduckgo.com"
-        return URL(string: "https://\(host)/?q=\(query)")!
+        let base = self == .chatgpt ? "https://chatgpt.com/?prompt=" : "https://duckduckgo.com/?q="
+        return URL(string: base + query)!
     }
 }
 
@@ -20,12 +20,35 @@ func attribute(_ name: String, of element: AXUIElement) -> CFTypeRef? {
     return value
 }
 
-func highlightedText(in pid: pid_t) -> String? {
+enum Selection {
+    case caret, unknown, highlighted(String)
+}
+
+func selection(in pid: pid_t) -> Selection {
     let app = AXUIElementCreateApplication(pid)
     guard let focused = attribute(kAXFocusedUIElementAttribute, of: app),
         CFGetTypeID(focused) == AXUIElementGetTypeID()
-    else { return nil }
-    return attribute(kAXSelectedTextAttribute, of: focused as! AXUIElement) as? String
+    else { return .unknown }
+    let element = focused as! AXUIElement
+    guard let value = attribute(kAXSelectedTextRangeAttribute, of: element),
+        CFGetTypeID(value) == AXValueGetTypeID() else { return .unknown }
+    var range = CFRange()
+    guard AXValueGetValue(value as! AXValue, .cfRange, &range), range.location >= 0 else { return .unknown }
+    if range.length == 0 {
+        // Some editors copy the whole current line when there is only a caret.
+        let role = attribute(kAXRoleAttribute, of: element) as? String
+        return role == kAXTextAreaRole || role == kAXTextFieldRole ? .caret : .unknown
+    }
+    guard let text = attribute(kAXSelectedTextAttribute, of: element) as? String,
+        text.utf16.count == range.length else { return .unknown }
+    return .highlighted(text)
+}
+
+func queryText(selection: Selection, clipboard: String?, copy: () -> String?) -> String? {
+    if case .caret = selection { return clipboard }
+    if let copied = copy(), !copied.isEmpty { return copied }
+    if case .highlighted(let text) = selection { return text }
+    return clipboard
 }
 
 struct ClipboardSnapshot {
@@ -112,10 +135,10 @@ func run() {
     defer { close(lock) }
     guard flock(lock, LOCK_EX | LOCK_NB) == 0 else { return }
 
-    var text = highlightedText(in: pid)
-    if text?.isEmpty != false {
-        let pasteboard = NSPasteboard.general
-        text = copiedText(from: pid, on: pasteboard) ?? pasteboard.string(forType: .string)
+    let pasteboard = NSPasteboard.general
+    let originalText = pasteboard.string(forType: .string)
+    let text = queryText(selection: selection(in: pid), clipboard: originalText) {
+        copiedText(from: pid, on: pasteboard)
     }
     guard NSWorkspace.shared.frontmostApplication?.processIdentifier == pid else {
         fail("The active application changed. Try again.")
