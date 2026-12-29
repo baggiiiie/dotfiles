@@ -3,3 +3,4 @@
 .config/jj/repos/
 .config/karabiner/search-selection
 .config/karabiner/.search-selection.*
+.config/nvim/lua/plugins/local.lua
