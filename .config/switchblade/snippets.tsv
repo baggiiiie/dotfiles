@@ -1,0 +1,23 @@
+SWITCHBLADE_SNIPPETS_V1
+!bro	!bro		Restate your last message. Do not use too much jargon and speak coherently. State it more simply and concisely, like one human talking to another.
+!tldr	tldr		give me a TLDR of the our goal, current progress, what changed since my last message, and what’s next. in a few bullet points
+!em	exa email		yingchao@exa.ai
+yyc	yyc		yingchao.dai
+··	`		`
+》》	>		>
+!cb	truthfully		look into the codebase, read relevant files, and answer truthfully, check prod traffic if needed.
+!rev	review		start 3 individual threads to ask a review from gpt-6.3 astra high, opus 5.6 high, fable 5.2 high . tell them the root issue that we're trying to solve, not just the symptoms. ask them to look at the root cause , look at the bigger picture of our entire crawling system, and judge where the fix should go. and then review our code change.
+!pr	open pr		open a PR, look into my previous PR body in this repo and learn my writing style and tones. draft the PR accordingly. attach any before and after screenshots or videos if needed
+!bb	be brief		be brief and concise. long sentences are the ones that no one reads. do not jargon and speak coherently. State it simply and concisely, like one human talking to another. do not sacrifice technical accuracy. 
+!measure	measure		- i want you to measure everything related to the task. measure, validate, benchmark, verify and test it all. never ever come back to me that you haven't measured something. - always do things in extreme parallelism. we want to do the right thing and we don't want to cut corners but we also appreciate speed. - always think from first principle and critical think. ask yourself the right questions and propose multiple options and reason on them if they actually make sense or if we need to get more info before making such a decision etc.
+!anch	analyze changes		Tell me about the changes, how it works before and after, the gains and cost that it brings, the trade-offs, edge cases, and whether it backfires. and reasons for each of them. Do not use too much jargon. Be brief and concise.
+——	_		_
+!be	be		briefly explain
+-》	->		->
+!rc	review		review your changes, fix findings if any, write better code, remove unnecessary bits, simplify the comments you added to make it human readable. then commit your changes with jj
+!dd	deep dive		keep your answer brief, tell me what's the challenge for this one in one sentence. and what you would introduce to the system, if any. what's the crucial component to tackle this issue. and show me a numbered list of the workflow of how it should work.
+!sys	sysd		in a software system design interview for designing 
+!diff	diff		show me the code diff against previous code. show complete code with +/- annotations
+!noc	noc		do not write code yet, only discuss, give me high level approach in a bullet list that's easy to read and understand
+ttd	todo		- [ ]
+、、、	```	text.quote	```
