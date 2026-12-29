@@ -79,7 +79,7 @@ const DOTFILES_DIR = ($NUSHELL_CONFIG_DIR | path dirname | path dirname)
 
 def --env load-dotenv [path: string] {
     if ($path | path exists) {
-        let entries = (open $path
+        let entries = (open --raw $path
             | lines
             | where { |line| ($line | str trim) != "" and not ($line | str starts-with "#") })
         for line in $entries {
