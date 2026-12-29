@@ -46,7 +46,9 @@
                                 "to_delayed_action": {
                                     "to_if_canceled": [
                                         {
-                                            "key_code": "m"
+                                            "key_code": "m",
+                                            "halt": true,
+                                            "repeat": false
                                         }
                                     ]
                                 },
@@ -62,7 +64,8 @@
                                             "key_up_value": 0,
                                             "name": "hyper_sublayer_m",
                                             "value": 1
-                                        }
+                                        },
+                                        "halt": true
                                     }
                                 ],
                                 "type": "basic"
@@ -548,8 +551,6 @@
                                 "conditions": [
                                     {
                                         "bundle_identifiers": [
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.mitchellh\\.ghostty$",
                                             "^com\\.superlogical\\.rex$"
                                         ],
                                         "type": "frontmost_application_if"
@@ -649,8 +650,6 @@
                                 "conditions": [
                                     {
                                         "bundle_identifiers": [
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.mitchellh\\.ghostty$",
                                             "^com\\.superlogical\\.rex$"
                                         ],
                                         "type": "frontmost_application_if"
@@ -856,7 +855,7 @@
                                         "type": "device_if"
                                     }
                                 ],
-                                "description": "n+j to raycast",
+                                "description": "n+j to switchblade",
                                 "from": {
                                     "modifiers": {
                                         "optional": [
@@ -989,7 +988,7 @@
                         ]
                     },
                     {
-                        "description": "[Mac]Hyper Key sublayer \"z\", for Arc tab control",
+                        "description": "[Mac]Hyper Key sublayer \"z\", for tab control",
                         "manipulators": [
                             {
                                 "conditions": [
@@ -1025,7 +1024,9 @@
                                 "to_delayed_action": {
                                     "to_if_canceled": [
                                         {
-                                            "key_code": "z"
+                                            "key_code": "z",
+                                            "halt": true,
+                                            "repeat": false
                                         }
                                     ]
                                 },
@@ -1041,7 +1042,8 @@
                                             "key_up_value": 0,
                                             "name": "hyper_sublayer_z",
                                             "value": 1
-                                        }
+                                        },
+                                        "halt": true
                                     }
                                 ],
                                 "type": "basic"
@@ -1153,39 +1155,11 @@
                                     }
                                 ],
                                 "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "name": "hyper_sublayer_z",
-                                        "type": "variable_if",
-                                        "value": 1
-                                    }
-                                ],
-                                "description": "Move to Space 1 in Arc",
-                                "from": {
-                                    "key_code": "j",
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "1",
-                                        "modifiers": [
-                                            "left_control",
-                                            "left_option"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
                             }
                         ]
                     },
                     {
-                        "description": "Hyper Key sublayer \"z\", for Arc tab control",
+                        "description": "Hyper Key sublayer \"z\", for tab control",
                         "manipulators": [
                             {
                                 "description": "Toggle Hyper sublayer z",
@@ -1205,7 +1179,9 @@
                                 "to_delayed_action": {
                                     "to_if_canceled": [
                                         {
-                                            "key_code": "z"
+                                            "key_code": "z",
+                                            "halt": true,
+                                            "repeat": false
                                         }
                                     ]
                                 },
@@ -1221,7 +1197,8 @@
                                             "key_up_value": 0,
                                             "name": "hyper_sublayer_z",
                                             "value": 1
-                                        }
+                                        },
+                                        "halt": true
                                     }
                                 ],
                                 "type": "basic"
@@ -1333,34 +1310,6 @@
                                     }
                                 ],
                                 "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "name": "hyper_sublayer_z",
-                                        "type": "variable_if",
-                                        "value": 1
-                                    }
-                                ],
-                                "description": "Move to Space 1 in Arc",
-                                "from": {
-                                    "key_code": "j",
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "1",
-                                        "modifiers": [
-                                            "left_control",
-                                            "left_option"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
                             }
                         ]
                     },
@@ -1401,7 +1350,9 @@
                                 "to_delayed_action": {
                                     "to_if_canceled": [
                                         {
-                                            "key_code": "q"
+                                            "key_code": "q",
+                                            "halt": true,
+                                            "repeat": false
                                         }
                                     ]
                                 },
@@ -1417,7 +1368,8 @@
                                             "key_up_value": 0,
                                             "name": "hyper_sublayer_q",
                                             "value": 1
-                                        }
+                                        },
+                                        "halt": true
                                     }
                                 ],
                                 "type": "basic"
@@ -1576,7 +1528,9 @@
                                 "to_delayed_action": {
                                     "to_if_canceled": [
                                         {
-                                            "key_code": "spacebar"
+                                            "key_code": "spacebar",
+                                            "halt": true,
+                                            "repeat": false
                                         }
                                     ]
                                 },
@@ -1599,7 +1553,8 @@
                                         "modifiers": [
                                             "left_shift",
                                             "left_control"
-                                        ]
+                                        ],
+                                        "halt": true
                                     }
                                 ],
                                 "type": "basic"
@@ -1793,7 +1748,7 @@
                         ]
                     },
                     {
-                        "description": "[Mac]Hyper Key sublayer \"w\", for Raycast Window-Management",
+                        "description": "[Mac]Hyper Key sublayer \"w\", for Switchblade Window-Management",
                         "manipulators": [
                             {
                                 "conditions": [
@@ -1829,7 +1784,9 @@
                                 "to_delayed_action": {
                                     "to_if_canceled": [
                                         {
-                                            "key_code": "w"
+                                            "key_code": "w",
+                                            "halt": true,
+                                            "repeat": false
                                         }
                                     ]
                                 },
@@ -1845,7 +1802,8 @@
                                             "key_up_value": 0,
                                             "name": "hyper_sublayer_w",
                                             "value": 1
-                                        }
+                                        },
+                                        "halt": true
                                     }
                                 ],
                                 "type": "basic"
@@ -1872,7 +1830,7 @@
                                         "value": 1
                                     }
                                 ],
-                                "description": "Raycast Window: almost maximize",
+                                "description": "Switchblade Window: almost maximize",
                                 "from": {
                                     "key_code": "a",
                                     "modifiers": {
@@ -1883,7 +1841,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/almost-maximize"
+                                        "shell_command": "open -g switchblade://command/window_almost_maximize"
                                     }
                                 ],
                                 "type": "basic"
@@ -1910,7 +1868,7 @@
                                         "value": 1
                                     }
                                 ],
-                                "description": "Raycast Window: maximize",
+                                "description": "Switchblade Window: maximize",
                                 "from": {
                                     "key_code": "f",
                                     "modifiers": {
@@ -1921,7 +1879,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/maximize"
+                                        "shell_command": "open -g switchblade://command/window_maximize"
                                     }
                                 ],
                                 "type": "basic"
@@ -1948,7 +1906,7 @@
                                         "value": 1
                                     }
                                 ],
-                                "description": "Raycast Window: previous display",
+                                "description": "Switchblade Window: previous display",
                                 "from": {
                                     "key_code": "p",
                                     "modifiers": {
@@ -1959,7 +1917,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/move-to-previous-display"
+                                        "shell_command": "open -g switchblade://command/window_previous_display"
                                     }
                                 ],
                                 "type": "basic"
@@ -1997,7 +1955,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/center"
+                                        "shell_command": "open -g switchblade://command/window_center"
                                     }
                                 ],
                                 "type": "basic"
@@ -2024,7 +1982,7 @@
                                         "value": 1
                                     }
                                 ],
-                                "description": "Raycast Window: left half",
+                                "description": "Switchblade Window: left half",
                                 "from": {
                                     "key_code": "u",
                                     "modifiers": {
@@ -2035,7 +1993,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/left-half"
+                                        "shell_command": "open -g switchblade://command/window_left_half"
                                     }
                                 ],
                                 "type": "basic"
@@ -2062,7 +2020,7 @@
                                         "value": 1
                                     }
                                 ],
-                                "description": "Raycast Window: right half",
+                                "description": "Switchblade Window: right half",
                                 "from": {
                                     "key_code": "i",
                                     "modifiers": {
@@ -2073,7 +2031,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/right-half"
+                                        "shell_command": "open -g switchblade://command/window_right_half"
                                     }
                                 ],
                                 "type": "basic"
@@ -2111,7 +2069,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/top-left-quarter"
+                                        "shell_command": "open -g switchblade://command/window_top_left_quarter"
                                     }
                                 ],
                                 "type": "basic"
@@ -2149,7 +2107,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/bottom-left-quarter"
+                                        "shell_command": "open -g switchblade://command/window_bottom_left_quarter"
                                     }
                                 ],
                                 "type": "basic"
@@ -2187,7 +2145,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/top-right-quarter"
+                                        "shell_command": "open -g switchblade://command/window_top_right_quarter"
                                     }
                                 ],
                                 "type": "basic"
@@ -2225,7 +2183,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/bottom-right-quarter"
+                                        "shell_command": "open -g switchblade://command/window_bottom_right_quarter"
                                     }
                                 ],
                                 "type": "basic"
@@ -2263,7 +2221,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/move-left"
+                                        "shell_command": "open -g switchblade://command/window_move_left"
                                     }
                                 ],
                                 "type": "basic"
@@ -2301,7 +2259,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/move-right"
+                                        "shell_command": "open -g switchblade://command/window_move_right"
                                     }
                                 ],
                                 "type": "basic"
@@ -2339,7 +2297,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/move-up"
+                                        "shell_command": "open -g switchblade://command/window_move_up"
                                     }
                                 ],
                                 "type": "basic"
@@ -2377,7 +2335,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/move-down"
+                                        "shell_command": "open -g switchblade://command/window_move_down"
                                     }
                                 ],
                                 "type": "basic"
@@ -2385,7 +2343,7 @@
                         ]
                     },
                     {
-                        "description": "[CORNE]Hyper Key sublayer \"w\", for Raycast Window-Management",
+                        "description": "[CORNE]Hyper Key sublayer \"w\", for Switchblade Window-Management",
                         "manipulators": [
                             {
                                 "conditions": [
@@ -2418,7 +2376,9 @@
                                 "to_delayed_action": {
                                     "to_if_canceled": [
                                         {
-                                            "key_code": "w"
+                                            "key_code": "w",
+                                            "halt": true,
+                                            "repeat": false
                                         }
                                     ]
                                 },
@@ -2434,7 +2394,8 @@
                                             "key_up_value": 0,
                                             "name": "hyper_sublayer_w",
                                             "value": 1
-                                        }
+                                        },
+                                        "halt": true
                                     }
                                 ],
                                 "type": "basic"
@@ -2458,7 +2419,7 @@
                                         "value": 1
                                     }
                                 ],
-                                "description": "Raycast Window: almost maximize",
+                                "description": "Switchblade Window: almost maximize",
                                 "from": {
                                     "key_code": "a",
                                     "modifiers": {
@@ -2469,7 +2430,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/almost-maximize"
+                                        "shell_command": "open -g switchblade://command/window_almost_maximize"
                                     }
                                 ],
                                 "type": "basic"
@@ -2493,7 +2454,7 @@
                                         "value": 1
                                     }
                                 ],
-                                "description": "Raycast Window: maximize",
+                                "description": "Switchblade Window: maximize",
                                 "from": {
                                     "key_code": "f",
                                     "modifiers": {
@@ -2504,7 +2465,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/maximize"
+                                        "shell_command": "open -g switchblade://command/window_maximize"
                                     }
                                 ],
                                 "type": "basic"
@@ -2539,7 +2500,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/center"
+                                        "shell_command": "open -g switchblade://command/window_center"
                                     }
                                 ],
                                 "type": "basic"
@@ -2563,7 +2524,7 @@
                                         "value": 1
                                     }
                                 ],
-                                "description": "Raycast Window: previous display",
+                                "description": "Switchblade Window: previous display",
                                 "from": {
                                     "key_code": "p",
                                     "modifiers": {
@@ -2574,7 +2535,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/previous-display"
+                                        "shell_command": "open -g switchblade://command/window_previous_display"
                                     }
                                 ],
                                 "type": "basic"
@@ -2598,7 +2559,7 @@
                                         "value": 1
                                     }
                                 ],
-                                "description": "Raycast Window: left half",
+                                "description": "Switchblade Window: left half",
                                 "from": {
                                     "key_code": "l",
                                     "modifiers": {
@@ -2609,7 +2570,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/left-half"
+                                        "shell_command": "open -g switchblade://command/window_left_half"
                                     }
                                 ],
                                 "type": "basic"
@@ -2633,7 +2594,7 @@
                                         "value": 1
                                     }
                                 ],
-                                "description": "Raycast Window: right half",
+                                "description": "Switchblade Window: right half",
                                 "from": {
                                     "key_code": "u",
                                     "modifiers": {
@@ -2644,7 +2605,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/right-half"
+                                        "shell_command": "open -g switchblade://command/window_right_half"
                                     }
                                 ],
                                 "type": "basic"
@@ -2679,7 +2640,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/top-left-quarter"
+                                        "shell_command": "open -g switchblade://command/window_top_left_quarter"
                                     }
                                 ],
                                 "type": "basic"
@@ -2714,7 +2675,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/bottom-left-quarter"
+                                        "shell_command": "open -g switchblade://command/window_bottom_left_quarter"
                                     }
                                 ],
                                 "type": "basic"
@@ -2749,7 +2710,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/top-right-quarter"
+                                        "shell_command": "open -g switchblade://command/window_top_right_quarter"
                                     }
                                 ],
                                 "type": "basic"
@@ -2784,7 +2745,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/bottom-right-quarter"
+                                        "shell_command": "open -g switchblade://command/window_bottom_right_quarter"
                                     }
                                 ],
                                 "type": "basic"
@@ -2819,7 +2780,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/move-left"
+                                        "shell_command": "open -g switchblade://command/window_move_left"
                                     }
                                 ],
                                 "type": "basic"
@@ -2854,7 +2815,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/move-right"
+                                        "shell_command": "open -g switchblade://command/window_move_right"
                                     }
                                 ],
                                 "type": "basic"
@@ -2889,7 +2850,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/move-up"
+                                        "shell_command": "open -g switchblade://command/window_move_up"
                                     }
                                 ],
                                 "type": "basic"
@@ -2924,13 +2885,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/window-management/move-down"
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
+                                        "shell_command": "open -g switchblade://command/window_move_down"
                                     }
                                 ],
                                 "type": "basic"
@@ -2938,7 +2893,7 @@
                         ]
                     },
                     {
-                        "description": "Hyper Key sublayer \"x\", for Raycast Extensions",
+                        "description": "Hyper Key sublayer \"x\", for Switchblade Extensions",
                         "manipulators": [
                             {
                                 "description": "Toggle Hyper sublayer x",
@@ -2958,7 +2913,9 @@
                                 "to_delayed_action": {
                                     "to_if_canceled": [
                                         {
-                                            "key_code": "x"
+                                            "key_code": "x",
+                                            "halt": true,
+                                            "repeat": false
                                         }
                                     ]
                                 },
@@ -2974,7 +2931,8 @@
                                             "key_up_value": 0,
                                             "name": "hyper_sublayer_x",
                                             "value": 1
-                                        }
+                                        },
+                                        "halt": true
                                     }
                                 ],
                                 "type": "basic"
@@ -2998,7 +2956,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/destiner/json-format/formatClipboard"
+                                        "shell_command": "/bin/sh ~/.config/switchblade/scripts/format-clipboard-json.sh"
                                     },
                                     {
                                         "set_variable": {
@@ -3028,7 +2986,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/emoji-symbols/search-emoji-symbols"
+                                        "shell_command": "open -g switchblade://mode/emoji"
                                     },
                                     {
                                         "set_variable": {
@@ -3058,7 +3016,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/raycast/dictionary/define-word"
+                                        "shell_command": "open -g switchblade://mode/dictionary"
                                     },
                                     {
                                         "set_variable": {
@@ -3107,7 +3065,7 @@
                                         "value": 1
                                     }
                                 ],
-                                "description": "Search selected or clipboard on Google",
+                                "description": "Search selected or clipboard on DuckDuckGo",
                                 "from": {
                                     "key_code": "g",
                                     "modifiers": {
@@ -3118,7 +3076,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "/usr/bin/osascript ~/.config/karabiner/search-google.applescript"
+                                        "shell_command": "/bin/sh ~/.config/karabiner/quick-search.sh"
                                     },
                                     {
                                         "set_variable": {
@@ -3148,67 +3106,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -g raycast-x://extensions/mooxl/coffee/caffeinateToggle"
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "hyper_sublayer_x",
-                                            "value": 0
-                                        }
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "name": "hyper_sublayer_x",
-                                        "type": "variable_if",
-                                        "value": 1
-                                    }
-                                ],
-                                "description": "old raycast notes",
-                                "from": {
-                                    "key_code": "p",
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "shell_command": "open -g raycast://extensions/raycast/raycast-notes/raycast-notes"
-                                    },
-                                    {
-                                        "set_variable": {
-                                            "name": "hyper_sublayer_x",
-                                            "value": 0
-                                        }
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "name": "hyper_sublayer_x",
-                                        "type": "variable_if",
-                                        "value": 1
-                                    }
-                                ],
-                                "description": "Link cleaner",
-                                "from": {
-                                    "key_code": "u",
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "shell_command": "open -g raycast-x://extensions/MisakiCoca/link-cleaner/main"
+                                        "shell_command": "open -g switchblade://command/keep_awake"
                                     },
                                     {
                                         "set_variable": {
@@ -3274,318 +3172,6 @@
                         ]
                     },
                     {
-                        "description": "Hyper Key sublayer \"z\", for Arc tab control",
-                        "enabled": false,
-                        "manipulators": [
-                            {
-                                "description": "Toggle Hyper sublayer z",
-                                "from": {
-                                    "key_code": "z",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "left_control",
-                                            "left_shift",
-                                            "left_option",
-                                            "left_command"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "set_variable": {
-                                            "name": "hyper_sublayer_z",
-                                            "value": 1
-                                        }
-                                    }
-                                ],
-                                "to_after_key_up": [
-                                    {
-                                        "set_variable": {
-                                            "name": "hyper_sublayer_z",
-                                            "value": 0
-                                        }
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "name": "hyper_sublayer_z",
-                                        "type": "variable_if",
-                                        "value": 1
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "e",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "left_shift",
-                                            "left_command",
-                                            "left_control",
-                                            "left_option"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "open_bracket",
-                                        "modifiers": [
-                                            "left_shift",
-                                            "left_command"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "name": "hyper_sublayer_z",
-                                        "type": "variable_if",
-                                        "value": 1
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "n",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "left_shift",
-                                            "left_command",
-                                            "left_control",
-                                            "left_option"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "close_bracket",
-                                        "modifiers": [
-                                            "left_shift",
-                                            "left_command"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "name": "hyper_sublayer_z",
-                                        "type": "variable_if",
-                                        "value": 1
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "m",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "left_shift",
-                                            "left_command",
-                                            "left_control",
-                                            "left_option"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "left_arrow",
-                                        "modifiers": [
-                                            "left_control",
-                                            "left_command"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "name": "hyper_sublayer_z",
-                                        "type": "variable_if",
-                                        "value": 1
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "i",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "left_shift",
-                                            "left_command",
-                                            "left_control",
-                                            "left_option"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "right_arrow",
-                                        "modifiers": [
-                                            "left_control",
-                                            "left_command"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "name": "hyper_sublayer_z",
-                                        "type": "variable_if",
-                                        "value": 1
-                                    }
-                                ],
-                                "description": "Move to Space 1 in Arc",
-                                "from": {
-                                    "key_code": "j",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "left_shift",
-                                            "left_command",
-                                            "left_control",
-                                            "left_option"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "1",
-                                        "modifiers": [
-                                            "left_control",
-                                            "left_option"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "name": "hyper_sublayer_z",
-                                        "type": "variable_if",
-                                        "value": 1
-                                    }
-                                ],
-                                "description": "Move to Space 2 in Arc",
-                                "from": {
-                                    "key_code": "l",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "left_shift",
-                                            "left_command",
-                                            "left_control",
-                                            "left_option"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "2",
-                                        "modifiers": [
-                                            "left_control",
-                                            "left_option"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "name": "hyper_sublayer_z",
-                                        "type": "variable_if",
-                                        "value": 1
-                                    }
-                                ],
-                                "description": "Move to Space 3 in Arc",
-                                "from": {
-                                    "key_code": "u",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "left_shift",
-                                            "left_command",
-                                            "left_control",
-                                            "left_option"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "3",
-                                        "modifiers": [
-                                            "left_control",
-                                            "left_option"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "name": "hyper_sublayer_z",
-                                        "type": "variable_if",
-                                        "value": 1
-                                    }
-                                ],
-                                "description": "Move to Space 4 in Arc",
-                                "from": {
-                                    "key_code": "y",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "left_shift",
-                                            "left_command",
-                                            "left_control",
-                                            "left_option"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "4",
-                                        "modifiers": [
-                                            "left_control",
-                                            "left_option"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "name": "hyper_sublayer_z",
-                                        "type": "variable_if",
-                                        "value": 1
-                                    }
-                                ],
-                                "description": "Move to Space 5 in Arc",
-                                "from": {
-                                    "key_code": "quote",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "left_shift",
-                                            "left_command",
-                                            "left_control",
-                                            "left_option"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "5",
-                                        "modifiers": [
-                                            "left_control",
-                                            "left_option"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
                         "description": "[Mac]homerow mod",
                         "manipulators": [
                             {
@@ -3621,7 +3207,9 @@
                                 "to_delayed_action": {
                                     "to_if_canceled": [
                                         {
-                                            "key_code": "f"
+                                            "key_code": "f",
+                                            "halt": true,
+                                            "repeat": false
                                         }
                                     ]
                                 },
@@ -3633,7 +3221,8 @@
                                 ],
                                 "to_if_held_down": [
                                     {
-                                        "key_code": "left_command"
+                                        "key_code": "left_command",
+                                        "halt": true
                                     }
                                 ],
                                 "type": "basic"
@@ -3671,7 +3260,9 @@
                                 "to_delayed_action": {
                                     "to_if_canceled": [
                                         {
-                                            "key_code": "j"
+                                            "key_code": "j",
+                                            "halt": true,
+                                            "repeat": false
                                         }
                                     ]
                                 },
@@ -3683,7 +3274,8 @@
                                 ],
                                 "to_if_held_down": [
                                     {
-                                        "key_code": "right_command"
+                                        "key_code": "right_command",
+                                        "halt": true
                                     }
                                 ],
                                 "type": "basic"
@@ -3721,7 +3313,9 @@
                                 "to_delayed_action": {
                                     "to_if_canceled": [
                                         {
-                                            "key_code": "d"
+                                            "key_code": "d",
+                                            "repeat": false,
+                                            "halt": true
                                         }
                                     ]
                                 },
@@ -3733,6 +3327,7 @@
                                 ],
                                 "to_if_held_down": [
                                     {
+                                        "halt": true,
                                         "key_code": "left_control"
                                     }
                                 ],
@@ -3771,7 +3366,9 @@
                                 "to_delayed_action": {
                                     "to_if_canceled": [
                                         {
-                                            "key_code": "k"
+                                            "key_code": "k",
+                                            "halt": true,
+                                            "repeat": false
                                         }
                                     ]
                                 },
@@ -3783,7 +3380,8 @@
                                 ],
                                 "to_if_held_down": [
                                     {
-                                        "key_code": "right_control"
+                                        "key_code": "right_control",
+                                        "halt": true
                                     }
                                 ],
                                 "type": "basic"
@@ -3821,7 +3419,9 @@
                                 "to_delayed_action": {
                                     "to_if_canceled": [
                                         {
-                                            "key_code": "s"
+                                            "key_code": "s",
+                                            "repeat": false,
+                                            "halt": true
                                         }
                                     ]
                                 },
@@ -3833,6 +3433,7 @@
                                 ],
                                 "to_if_held_down": [
                                     {
+                                        "halt": true,
                                         "key_code": "left_option"
                                     }
                                 ],
@@ -3871,7 +3472,9 @@
                                 "to_delayed_action": {
                                     "to_if_canceled": [
                                         {
-                                            "key_code": "l"
+                                            "key_code": "l",
+                                            "halt": true,
+                                            "repeat": false
                                         }
                                     ]
                                 },
@@ -3883,7 +3486,8 @@
                                 ],
                                 "to_if_held_down": [
                                     {
-                                        "key_code": "right_option"
+                                        "key_code": "right_option",
+                                        "halt": true
                                     }
                                 ],
                                 "type": "basic"
@@ -3921,7 +3525,9 @@
                                 "to_delayed_action": {
                                     "to_if_canceled": [
                                         {
-                                            "key_code": "a"
+                                            "key_code": "a",
+                                            "repeat": false,
+                                            "halt": true
                                         }
                                     ]
                                 },
@@ -3933,6 +3539,7 @@
                                 ],
                                 "to_if_held_down": [
                                     {
+                                        "halt": true,
                                         "key_code": "left_shift"
                                     }
                                 ],
@@ -3971,7 +3578,9 @@
                                 "to_delayed_action": {
                                     "to_if_canceled": [
                                         {
-                                            "key_code": "semicolon"
+                                            "key_code": "semicolon",
+                                            "halt": true,
+                                            "repeat": false
                                         }
                                     ]
                                 },
@@ -3983,7 +3592,8 @@
                                 ],
                                 "to_if_held_down": [
                                     {
-                                        "key_code": "right_shift"
+                                        "key_code": "right_shift",
+                                        "halt": true
                                     }
                                 ],
                                 "type": "basic"
@@ -4112,6 +3722,36 @@
                                 },
                                 {
                                     "key_code": "right_shift"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "identifiers": {
+                        "is_pointing_device": true,
+                        "product_id": 50504,
+                        "vendor_id": 1133
+                    },
+                    "ignore": false,
+                    "simple_modifications": [
+                        {
+                            "from": {
+                                "pointing_button": "button1"
+                            },
+                            "to": [
+                                {
+                                    "pointing_button": "button2"
+                                }
+                            ]
+                        },
+                        {
+                            "from": {
+                                "pointing_button": "button2"
+                            },
+                            "to": [
+                                {
+                                    "pointing_button": "button1"
                                 }
                             ]
                         }

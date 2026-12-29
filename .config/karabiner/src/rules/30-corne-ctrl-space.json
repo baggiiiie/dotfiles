@@ -1,0 +1,26 @@
+{
+    "title": "Corne: ctrl-space fix",
+    "rules": [
+        {
+            "description": "[CORNE]fix mac ctrl-space issue",
+            "manipulators": [
+                {
+                    "from": {
+                        "key_code": "spacebar",
+                        "modifiers": {
+                            "mandatory": [
+                                "right_control"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "key_code": "fn"
+                        }
+                    ],
+                    "type": "basic"
+                }
+            ]
+        }
+    ]
+}

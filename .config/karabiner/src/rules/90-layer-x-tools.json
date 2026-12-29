@@ -1,0 +1,284 @@
+{
+    "title": "Layer X: tools (all keyboards)",
+    "rules": [
+        {
+            "description": "Hyper Key sublayer \"x\", for Switchblade Extensions",
+            "manipulators": [
+                {
+                    "description": "Toggle Hyper sublayer x",
+                    "from": {
+                        "key_code": "x",
+                        "modifiers": {
+                            "optional": [
+                                "any"
+                            ]
+                        }
+                    },
+                    "parameters": {
+                        "basic.to_delayed_action_delay_milliseconds": 150,
+                        "basic.to_if_alone_timeout_milliseconds": 150,
+                        "basic.to_if_held_down_threshold_milliseconds": 150
+                    },
+                    "to_delayed_action": {
+                        "to_if_canceled": [
+                            {
+                                "key_code": "x",
+                                "halt": true,
+                                "repeat": false
+                            }
+                        ]
+                    },
+                    "to_if_alone": [
+                        {
+                            "halt": true,
+                            "key_code": "x"
+                        }
+                    ],
+                    "to_if_held_down": [
+                        {
+                            "set_variable": {
+                                "key_up_value": 0,
+                                "name": "hyper_sublayer_x",
+                                "value": 1
+                            },
+                            "halt": true
+                        }
+                    ],
+                    "type": "basic"
+                },
+                {
+                    "conditions": [
+                        {
+                            "name": "hyper_sublayer_x",
+                            "type": "variable_if",
+                            "value": 1
+                        }
+                    ],
+                    "description": "Json formattor",
+                    "from": {
+                        "key_code": "j",
+                        "modifiers": {
+                            "optional": [
+                                "any"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "shell_command": "/bin/sh ~/.config/switchblade/scripts/format-clipboard-json.sh"
+                        },
+                        {
+                            "set_variable": {
+                                "name": "hyper_sublayer_x",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "type": "basic"
+                },
+                {
+                    "conditions": [
+                        {
+                            "name": "hyper_sublayer_x",
+                            "type": "variable_if",
+                            "value": 1
+                        }
+                    ],
+                    "description": "emoji",
+                    "from": {
+                        "key_code": "e",
+                        "modifiers": {
+                            "optional": [
+                                "any"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "shell_command": "open -g switchblade://mode/emoji"
+                        },
+                        {
+                            "set_variable": {
+                                "name": "hyper_sublayer_x",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "type": "basic"
+                },
+                {
+                    "conditions": [
+                        {
+                            "name": "hyper_sublayer_x",
+                            "type": "variable_if",
+                            "value": 1
+                        }
+                    ],
+                    "description": "Dictionary",
+                    "from": {
+                        "key_code": "d",
+                        "modifiers": {
+                            "optional": [
+                                "any"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "shell_command": "open -g switchblade://mode/dictionary"
+                        },
+                        {
+                            "set_variable": {
+                                "name": "hyper_sublayer_x",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "type": "basic"
+                },
+                {
+                    "conditions": [
+                        {
+                            "name": "hyper_sublayer_x",
+                            "type": "variable_if",
+                            "value": 1
+                        }
+                    ],
+                    "description": "Toggle dark mode",
+                    "from": {
+                        "key_code": "a",
+                        "modifiers": {
+                            "optional": [
+                                "any"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "shell_command": "/usr/bin/osascript ~/.config/karabiner/toggle-dark-mode.applescript"
+                        },
+                        {
+                            "set_variable": {
+                                "name": "hyper_sublayer_x",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "type": "basic"
+                },
+                {
+                    "conditions": [
+                        {
+                            "name": "hyper_sublayer_x",
+                            "type": "variable_if",
+                            "value": 1
+                        }
+                    ],
+                    "description": "Search selected or clipboard on DuckDuckGo",
+                    "from": {
+                        "key_code": "g",
+                        "modifiers": {
+                            "optional": [
+                                "any"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "shell_command": "/bin/sh ~/.config/karabiner/quick-search.sh"
+                        },
+                        {
+                            "set_variable": {
+                                "name": "hyper_sublayer_x",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "type": "basic"
+                },
+                {
+                    "conditions": [
+                        {
+                            "name": "hyper_sublayer_x",
+                            "type": "variable_if",
+                            "value": 1
+                        }
+                    ],
+                    "description": "Caffeinated",
+                    "from": {
+                        "key_code": "c",
+                        "modifiers": {
+                            "optional": [
+                                "any"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "shell_command": "open -g switchblade://command/keep_awake"
+                        },
+                        {
+                            "set_variable": {
+                                "name": "hyper_sublayer_x",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "type": "basic"
+                },
+                {
+                    "conditions": [
+                        {
+                            "name": "hyper_sublayer_x",
+                            "type": "variable_if",
+                            "value": 1
+                        }
+                    ],
+                    "description": "Run dnd",
+                    "from": {
+                        "key_code": "f",
+                        "modifiers": {
+                            "optional": [
+                                "any"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "shell_command": "shortcuts run focus"
+                        },
+                        {
+                            "set_variable": {
+                                "name": "hyper_sublayer_x",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "type": "basic"
+                },
+                {
+                    "conditions": [
+                        {
+                            "name": "hyper_sublayer_x",
+                            "type": "variable_if",
+                            "value": 1
+                        }
+                    ],
+                    "description": "Reset Variable",
+                    "from": {
+                        "any": "key_code"
+                    },
+                    "to": [
+                        {
+                            "set_variable": {
+                                "name": "hyper_sublayer_x",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "type": "basic"
+                }
+            ]
+        }
+    ]
+}
