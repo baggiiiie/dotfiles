@@ -1,0 +1,13 @@
+schema = 2
+abi = 1
+slug = "sf-time"
+title = "San Francisco Time"
+version = "0.1.0"
+icon = "clock"
+tint = "amber"
+wasm = "plugin.wasm"
+
+[[widgets]]
+name = "clock"
+title = "San Francisco Time"
+refresh_s = 60

@@ -1,0 +1,6 @@
+/// San Francisco clock widget for Switchblade.
+Package {
+    name: "sf_time"
+    caps: []
+    deps: [Dep { name: "plugin" }]
+}

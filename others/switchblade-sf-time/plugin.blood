@@ -1,0 +1,68 @@
+/// Shows the current time in San Francisco on a Root widget card.
+namespace sf_time
+
+priv const DAY_S: i64 = 86400
+priv const WEEKDAYS: [str; 7] = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+priv const MONTHS: [str; 12] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+pub struct State {
+    pub now_ms: i64 = 0
+}
+
+/// Year, month and day for a count of days since 1970-01-01 (not negative).
+priv fn civil(days: i64) -> (i64, i64, i64) {
+    let z = days + 719468
+    let era = z / 146097
+    let doe = z - era * 146097
+    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100)
+    let mp = (5 * doy + 2) / 153
+    let m = if mp < 10 { mp + 3 } else { mp - 9 }
+    (yoe + era * 400 + (if m <= 2 { 1 } else { 0 }), m, doy - (153 * mp + 2) / 5 + 1)
+}
+
+/// Offset from UTC in seconds. US rules: summer time runs from 2:00 on the second Sunday
+/// in March to 2:00 on the first Sunday in November.
+priv fn offset_s(utc_s: i64) -> i64 {
+    // Work in standard time all year, so summer time ends at 1:00.
+    let pst = utc_s - 8 * 3600
+    let days = pst / DAY_S
+    let (_, m, d) = civil(days)
+    let hour = pst % DAY_S / 3600
+    let weekday = (days + 4) % 7
+    let last_sunday = d - weekday
+    let summer = if m > 3 && m < 11 { true }
+        else if m == 3 { last_sunday > 14 || (last_sunday >= 8 && (weekday > 0 || hour >= 2)) }
+        else if m == 11 { last_sunday < 1 || (last_sunday <= 7 && weekday == 0 && hour < 1) }
+        else { false }
+    if summer { -7 * 3600 } else { -8 * 3600 }
+}
+
+/// Clock text such as "8:15 PM" and date text such as "Tue, Dec 29".
+pub fn labels(utc_s: i64) -> (str, str) {
+    let local = utc_s + offset_s(utc_s)
+    let days = local / DAY_S
+    let (_, m, d) = civil(days)
+    let minutes = local % DAY_S / 60
+    let hour = minutes / 60
+    let min = minutes % 60
+    let hour12 = if hour % 12 == 0 { 12 } else { hour % 12 }
+    let pad = if min < 10 { "0" } else { "" }
+    let half = if hour < 12 { "AM" } else { "PM" }
+    let weekday = WEEKDAYS[((days + 4) % 7).to_u64()]
+    let month = MONTHS[(m - 1).to_u64()]
+    ("$hour12:$pad$min $half", "$weekday, $month $d")
+}
+
+pub fn init(ctx: plugin.InitContext) -> State {
+    State { now_ms: ctx.now_ms }
+}
+
+pub fn on(mut s: State, ev: plugin.Event) {
+    if ev is .Launch { now_ms, .. } { s.now_ms = now_ms }
+}
+
+pub fn draw(s: State) -> plugin.View {
+    let (clock, date) = labels(s.now_ms / 1000)
+    plugin.widget("San Francisco", value: clock, detail: date, icon: "clock")
+}
